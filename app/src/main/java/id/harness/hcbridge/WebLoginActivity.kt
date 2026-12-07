@@ -75,7 +75,7 @@ class WebLoginActivity : Activity() {
         web.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(v: WebView, req: WebResourceRequest): Boolean {
                 val host = req.url.host.orEmpty()
-                val allowed = host.endsWith("xiaomi.com") || host.endsWith("mi.com")
+                val allowed = req.url.scheme == "https" && (host == "xiaomi.com" || host.endsWith(".xiaomi.com") || host == "mi.com" || host.endsWith(".mi.com"))
                 if (!allowed) Toast.makeText(this@WebLoginActivity, "已拦截跳转：$host", Toast.LENGTH_SHORT).show()
                 return !allowed
             }
