@@ -47,9 +47,7 @@ class DumpWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, 
 
         fun write(context: Context, name: String, text: String, mime: String = "application/json"): Boolean {
             // 分区存储（RELATIVE_PATH / Downloads 集合）从 API 29 起；API 28 上不写（本 app 实际设备都 ≥ Android 15）
-            val r = DownloadStore.put(context, name, mime, text)
-            if (!r.ok) Log.w(TAG, "写文件失败（$name）")
-            return r.ok
+            return false
         }
     }
 
